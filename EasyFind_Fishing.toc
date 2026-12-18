@@ -2,7 +2,8 @@
 ## Title: EasyFind [Fishing]
 ## Notes: Where to catch any fish, with its water drawn on the world map. Requires EasyFind.
 ## Author: justawower
-## Version: 0.1.0
+## X-Curse-Project-ID: 1883938
+## Version: 1.0.0
 ## IconTexture: Interface\AddOns\EasyFind\textures\SpyglassMinimap
 ## Group: EasyFind
 ## Category: Professions
