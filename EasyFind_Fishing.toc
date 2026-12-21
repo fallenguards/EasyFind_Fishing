@@ -8,6 +8,7 @@
 ## Group: EasyFind
 ## Category: Professions
 ## Dependencies: EasyFind
+## OptionalDeps: EasyFind_MapSearch
 ## SavedVariables: EasyFindFishingDB
 ## DefaultState: enabled
 
