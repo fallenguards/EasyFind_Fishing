@@ -1208,6 +1208,11 @@ API.RegisterExtension({
             water:SetPoint("TOPLEFT", last, "BOTTOMLEFT", 0, -4)
         end
     end,
+    resetSettings = function()
+        SetOther(true)
+        SetMySkill(false)
+        SetWaterColor(nil)
+    end,
 })
 
 -- The fish and the pools, searched by name like any other row.

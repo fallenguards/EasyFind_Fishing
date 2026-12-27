@@ -789,6 +789,11 @@ function tests.theWaterIsViolet_orTheColorPicked()
     assert(catch.areaColor({})[1] == 0.67 and db.waterColor == nil, "Default: violet, nothing saved")
     kit.Color = nil
     extension.settings({}, kit)
+    -- Reset to default on its page: the color and both switches back.
+    row.set({ 1, 0.5, 0 })
+    db.otherCatches, db.mySkillOnly = false, true
+    extension.resetSettings()
+    assert(db.waterColor == nil and db.otherCatches == nil and db.mySkillOnly == nil, "reset: nothing left saved")
 end
 
 -- A school's spots are gold dots over its water, on each map they lie on.
