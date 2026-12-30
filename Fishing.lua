@@ -833,6 +833,63 @@ end
 
 local function Browse(row) return not row.other end
 
+-- The catch rows, kept for the pages under @fishing.
+local catches
+local function AllCatches()
+    catches = CatchRows()
+    return catches
+end
+
+-- Nearest water first, by the zone it is in, then by name.
+local function NearestFirst(list)
+    local ci, px, py = PlayerWorld()
+    local far = {}
+    local function Far(uid)
+        far[uid] = far[uid] or Dist2(uid, 0.5, 0.5, ci, px, py)
+        return far[uid]
+    end
+    local near = {}
+    for _, row in ipairs(list) do
+        local s, best = sources[row.fishItem], math.huge
+        for _, a in ipairs(s.areas) do
+            if D.areas[a].map then best = mmin(best, Far(D.areas[a].map)) end
+        end
+        for _, i in ipairs(s.pools) do
+            for uid in pairs(D.pools[i].maps) do best = mmin(best, Far(uid)) end
+        end
+        near[row] = best
+    end
+    tsort(list, function(a, b)
+        if near[a] ~= near[b] then return near[a] < near[b] end
+        return a.name < b.name
+    end)
+    return list
+end
+
+local function FishWhere(keep)
+    local out = {}
+    for _, row in ipairs(catches or AllCatches()) do
+        if row.fishItem and not row.other and keep(row.fishItem) then out[#out + 1] = row end
+    end
+    return NearestFirst(out)
+end
+
+local function NotCaught(id) return not (DB().caught and DB().caught[id]) end
+local function BitesNow(id) return select(2, When(id)) == true end
+
+-- @fishing uncaught and, where some fish keep hours or a season, @fishing now.
+local pages
+local function Pages()
+    if pages then return pages end
+    pages = { { title = L["PAGE_NOT_CAUGHT"], words = { L["PAGE_NOT_CAUGHT"]:lower(), "uncaught", "not caught", "new" },
+                rows = function() return FishWhere(NotCaught) end } }
+    if D.when and next(D.when) then
+        pages[2] = { title = L["PAGE_BITES_NOW"], words = { L["PAGE_BITES_NOW"]:lower(), "biting", "now" },
+                     rows = function() return FishWhere(BitesNow) end }
+    end
+    return pages
+end
+
 -- A zone map's own table: the area named as the map.
 local ownArea
 local function OwnArea(uid)
@@ -1225,8 +1282,9 @@ API.RegisterSearchProvider({
     words = { "fish", "fishing", "pool", "pools", "school" },
     aliases = { "fishing", "fish" },
     options = { { label = L["OPT_OTHER"], tooltip = L["OPT_OTHER_TIP"], get = OtherShown, set = SetOther } },
-    rows = CatchRows,
+    rows = AllCatches,
     browse = Browse,
+    pages = Pages,
     select = Select,
     tooltip = Tooltip,
     hint = Hint,

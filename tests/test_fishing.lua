@@ -797,6 +797,24 @@ function tests.theWaterIsViolet_orTheColorPicked()
 end
 
 -- A school's spots are gold dots over its water, on each map they lie on.
+-- @fishing uncaught: the fish never landed, the nearest water first;
+-- @fishing now: what keeps hours or a season and bites at the moment.
+function tests.itsPages_notCaughtYet_andBitingNow()
+    local pages = catch.pages()
+    assert(pages[1].title == "Not caught yet" and pages[2].title == "Biting now", pages[1].title .. ", " .. pages[2].title)
+    local kept, h, m, d = db.caught, clock.h, today.month, today.monthDay
+    db.caught = { [100] = { [10] = 2 } }
+    local rows = pages[1].rows()
+    assert(#rows > 1 and not Find(rows, "fishItem", 100), "a caught fish is off the page")
+    assert(Find(rows, "fishItem", 102) and not Find(rows, "fishItem", 200), "fish only, no other catch")
+    clock.h, today.month, today.monthDay = 20, 1, 1
+    rows = pages[2].rows()
+    assert(#rows == 1 and rows[1].fishItem == 101, "in its hours")
+    clock.h = 14
+    assert(#pages[2].rows() == 0, "out of its hours and season")
+    db.caught, clock.h, today.month, today.monthDay = kept, h, m, d
+end
+
 function tests.aSchoolsSpotsAreDots()
     local eel = Find(catch.rows(), "fishItem", 102)
     local onMap = {}
