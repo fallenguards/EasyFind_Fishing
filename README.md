@@ -19,6 +19,7 @@ Classic Era, TBC Anniversary, WoW Forever and retail.
 - Type "fishing" and a zone's name to see what its water gives.
 - A dungeon with fishing water is listed under the zone its entrance is in.
 - A fish's tooltip says how many of it you have caught.
+- Type `@fishing uncaught` for the fish you have not caught, or `@fishing now` for the ones with set hours or seasons that are biting right now.
 
 On Classic Era, TBC Anniversary and WoW Forever, each zone shows its fishing skill range, like Fishing 1-25. Fish start biting at the first number, and from the second none get away. The range is green, yellow or red for your own skill, and "Only zones I can fish" hides zones above it. Retail has no fishing skill ranges, so its zones show none.
 

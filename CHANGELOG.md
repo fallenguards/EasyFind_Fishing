@@ -4,6 +4,14 @@ All notable changes to EasyFind: Fishing Extension are documented in this file.
 
 ---
 
+## [1.1.0] - 2026-12-31
+
+### Added
+- **Not caught yet**: type @fishing uncaught to list the fish you have not caught, the nearest water first
+- **Biting now**: type @fishing now to list the fish that only bite at certain hours or seasons and are biting right now, the nearest water first
+
+---
+
 ## [1.0.1] - 2026-12-28
 
 ### Fixed

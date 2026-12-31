@@ -3,7 +3,8 @@
 ## Notes: Where to catch any fish, with its water drawn on the world map. Requires EasyFind.
 ## Author: justawower
 ## X-Curse-Project-ID: 1883938
-## Version: 1.0.1
+## Version: 1.1.0
+## X-EasyFind-News: 1.1.0 Type @fishing uncaught to list the fish you have not caught ;; Type @fishing now to list the fish that only bite at certain hours or seasons and are biting right now
 ## IconTexture: Interface\AddOns\EasyFind\textures\SpyglassMinimap
 ## Group: EasyFind
 ## Category: Professions
